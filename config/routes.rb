@@ -11,6 +11,19 @@ Rails.application.routes.draw do
       post "auth/login", to: "auth#login"
       post "auth/logout", to: "auth#logout"
       get "auth/me", to: "auth#me"
+
+      resources :users, only: %i[index show] do
+        member do
+          post "follow", to: "users#follow"
+          get "followers", to: "users#followers"
+          get "following", to: "users#following"
+          delete "unfollow", to: "users#unfollow"
+          post "block", to: "users#block"
+          delete "unblock", to: "users#unblock"
+        end
+      end
+
+      resources :posts
     end
   end
 

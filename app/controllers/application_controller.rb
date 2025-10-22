@@ -36,7 +36,7 @@ class ApplicationController < ActionController::API
 
   def rate_limit_config
     if current_user
-      { limit: 5, period: 60 }
+      { limit: 100, period: 60 }
     else
       { limit: 20, period: 60 }
     end
@@ -78,5 +78,9 @@ class ApplicationController < ActionController::API
 
   def render_unauthorized(message)
     render json: { errors: [ message ] }, status: :unauthorized
+  end
+
+  def render_errors(model, status: :unprocessable_entity)
+    render json: { errors: model.errors.full_messages }, status: status
   end
 end

@@ -12,6 +12,11 @@ class Api::V1::AuthController < ApplicationController
   def login
     @user = User.by_email_or_username(auth_params[:login])&.first
 
+    unless @user
+      render json: { errors: [ "User does not exist" ] }, status: :not_found
+      return
+    end
+
     @authenticated = @user.authenticate(auth_params[:password])
     if @authenticated
       data = AuthHelper.encode(@user)
